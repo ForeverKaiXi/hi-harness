@@ -4,6 +4,7 @@ import './vendor/heroui-3.2.8.min.css';
 import { startAnalytics } from './host/analytics.js';
 import { reportRendererError } from './host/monitoring.js';
 import { initializeDesktopColorMode, isWorkbenchPagePreview } from './app/desktop-color-mode.js';
+import { initializeDesktopTypography } from './app/desktop-typography.js';
 import { applyWorkbenchMode, readWorkbenchMode } from '../workbench/style-workbench-mode.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -13,6 +14,7 @@ import { InstalledSetupView } from './pages/onboarding/installed-setup.js';
 import { desktopLanguage } from './i18n/locale.js';
 import { PetProvider } from './pages/pets/pet-avatar.js';
 import { DesktopToastLayer } from './ui/result-toast.js';
+import { DesktopZoomIndicator } from './ui/desktop-zoom-indicator.js';
 import { UiTooltipLayer } from './ui/ui-tooltip-layer.js';
 import './app/styles.css';
 import './pages/pets/pets.css';
@@ -43,6 +45,7 @@ if (import.meta.env.DEV && (location.hash === '#ui-workbench' || isWorkbenchPage
   applyWorkbenchMode(readWorkbenchMode());
 } else {
   initializeDesktopColorMode();
+  initializeDesktopTypography();
 }
 
 const root = document.getElementById('root');
@@ -64,6 +67,7 @@ if (import.meta.env.DEV && location.hash === '#ui-workbench') {
     <StrictMode>
       <DeveloperToolsWindow />
       <DesktopToastLayer />
+      <DesktopZoomIndicator />
       <UiTooltipLayer />
     </StrictMode>,
   );
@@ -86,6 +90,7 @@ if (import.meta.env.DEV && location.hash === '#ui-workbench') {
         {['#setup', '#setup-settings'].includes(location.hash) ? <InstalledSetupView /> : <App />}
       </PetProvider>
       <DesktopToastLayer />
+      <DesktopZoomIndicator />
       <UiTooltipLayer />
     </StrictMode>,
   );

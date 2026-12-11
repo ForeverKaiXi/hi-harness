@@ -1,6 +1,7 @@
 import { hhTheme, type HhTheme } from '@hh/design-tokens';
 import { useSyncExternalStore } from 'react';
 import { applyDesktopTheme } from './theme-style.js';
+import { reapplyDesktopTypography } from './desktop-typography.js';
 
 export type DesktopColorMode = 'light' | 'dark';
 export const workbenchColorModeRequest = 'hh-workbench-color-mode-request';
@@ -24,7 +25,7 @@ const colorModeChange = 'hh-desktop-color-mode-change';
 
 export function isWorkbenchPagePreview() {
   return (
-    import.meta.env.DEV &&
+    Boolean(import.meta.env?.DEV) &&
     window.top !== window &&
     new URLSearchParams(window.location.search).get('ui-workbench-preview') === '1'
   );
@@ -59,6 +60,7 @@ export function applyDesktopColorMode(
       `var(--desktop-accent-${override}, ${theme.colors[property]})`,
     );
   }
+  reapplyDesktopTypography(target);
   if (changed) target.dispatchEvent(new Event(colorModeChange));
 }
 

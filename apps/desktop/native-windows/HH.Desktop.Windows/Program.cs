@@ -493,6 +493,12 @@ internal sealed class DesktopWindow : Window
         web?.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(new { petVisible = visible }));
     }
 
+    internal void SetZoomFactor(double factor)
+    {
+        if (web == null || !double.IsFinite(factor)) return;
+        web.ZoomFactor = Math.Clamp(factor, 0.7, 1.5);
+    }
+
     private bool Hidden => !IsVisible || WindowState == WindowState.Minimized;
     internal bool IsMainForeground => !Hidden && IsActive;
     private void UpdateDeadline()

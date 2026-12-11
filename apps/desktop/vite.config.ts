@@ -89,6 +89,27 @@ export default defineConfig({
   plugins: [
     styleWorkbench(),
     {
+      name: 'hh-ui-font-scale',
+      enforce: 'pre',
+      transform(code, id) {
+        const cleanId = id.split('?')[0]!.replaceAll('\\', '/');
+        if (
+          !cleanId.endsWith('.css') ||
+          !cleanId.includes('/apps/desktop/src/renderer/') ||
+          cleanId.includes('/vendor/')
+        )
+          return null;
+        const next = code.replace(
+          /font-size:\s*(\d+(?:\.\d+)?)px(\s*(?:!important)?\s*[;}])/g,
+          (match, px, tail, offset) => {
+            if (px === '16' && cleanId.endsWith('/app/styles.css') && offset < 250) return match;
+            return `font-size: calc(${px}px * var(--hh-ui-font-scale, 1))${tail}`;
+          },
+        );
+        return next === code ? null : { code: next, map: null };
+      },
+    },
+    {
       name: 'hh-distribution-presentation',
       enforce: 'pre',
       resolveId(source, importer) {

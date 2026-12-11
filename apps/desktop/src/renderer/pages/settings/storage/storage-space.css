@@ -167,7 +167,13 @@
   min-width: 0;
 }
 .storage-instance-name {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(
+    --hh-code-font-family,
+    var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)
+  );
+  font-size: var(--hh-code-font-size, inherit);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
   overflow-wrap: anywhere;
 }
 .storage-instance-head-actions {

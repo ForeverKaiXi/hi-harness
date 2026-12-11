@@ -28,6 +28,8 @@
 body {
   margin: 0;
   font-size: var(--hh-font-size-base);
+  font-weight: var(--hh-ui-font-weight, 400);
+  font-style: var(--hh-ui-font-style, normal);
 }
 button:where(:not([data-slot^='toast-'])),
 input,
@@ -51,7 +53,7 @@ hr {
   margin: 0 0 4px 4px;
   padding: 0;
   color: var(--faint);
-  font-size: 12px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 12 / 14);
 }
 .message-source:hover {
   background: none;
@@ -319,7 +321,7 @@ button:disabled {
   min-width: 0;
   padding: 8px 12px;
   border-bottom: var(--hh-divider-width) solid var(--line);
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
   line-height: 20px;
 }
 .account-dropdown-profile > .account-avatar {
@@ -921,11 +923,11 @@ button .hh-loading {
   display: none;
 }
 .time {
-  font-size: 12px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 12 / 14);
   color: var(--muted);
   text-align: center;
   margin: 0 0 7px;
-  line-height: 18px;
+  line-height: 1.5;
 }
 .message-group {
   display: flex;
@@ -938,12 +940,12 @@ button .hh-loading {
 }
 .steering-status {
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 12 / 14);
   margin-top: 5px;
 }
 .bubble {
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--hh-content-font-size, 14px);
+  line-height: 1.5;
   padding: var(--hh-message-padding-y) var(--hh-message-padding-x);
   border-radius: var(--hh-message-radius);
   background: var(--bubble);
@@ -994,7 +996,7 @@ button .hh-loading {
 }
 .message-markdown {
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--hh-content-font-size, 14px);
   line-height: 1.6;
 }
 .message-markdown > :first-child {
@@ -1013,7 +1015,7 @@ button .hh-loading {
 }
 .message-markdown h1,
 .message-markdown h2 {
-  font-size: 18px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 18 / 14);
   line-height: 1.4;
   margin: 20px 0 10px;
 }
@@ -1021,7 +1023,7 @@ button .hh-loading {
 .message-markdown h4,
 .message-markdown h5,
 .message-markdown h6 {
-  font-size: 14px;
+  font-size: var(--hh-content-font-size, 14px);
   margin: 16px 0 8px;
 }
 .message-markdown ul,
@@ -1097,9 +1099,11 @@ button .hh-loading {
   color: var(--muted);
 }
 .message-markdown code {
-  font:
-    12px/1.6 ui-monospace,
-    monospace;
+  font-family: var(--hh-code-font-family, var(--font-mono, ui-monospace, monospace));
+  font-size: var(--hh-code-font-size, 12px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
+  line-height: 1.6;
   background: var(--subtle);
   border-radius: 4px;
   padding: 2px 4px;
@@ -1134,7 +1138,7 @@ button .hh-loading {
 .delivery {
   margin: 5px 7px 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 12 / 14);
 }
 .approval {
   margin-top: 26px;
@@ -1779,7 +1783,7 @@ button .hh-loading {
   line-height: 23px;
 }
 .chat-drawer {
-  --session-list-font-size: 13px;
+  --session-list-font-size: calc(var(--hh-font-size-base) - 1px);
   position: absolute;
   inset: 0 0 0 auto;
   width: var(--session-column-width);
@@ -1990,7 +1994,7 @@ button .hh-loading {
   gap: 22px;
 }
 .goal-editor label {
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2069,7 +2073,7 @@ dialog > [data-slot='toast-region'] [data-slot='toast'] {
     font-size: 12px;
   }
   .bubble {
-    font-size: 14px;
+    font-size: var(--hh-content-font-size, 14px);
   }
 }
 @media (max-width: 420px) {
@@ -2268,9 +2272,11 @@ dialog > [data-slot='toast-region'] [data-slot='toast'] {
 .event-json {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font:
-    12px/1.7 ui-monospace,
-    monospace;
+  font-family: var(--hh-code-font-family, var(--font-mono, ui-monospace, monospace));
+  font-size: var(--hh-code-font-size, 12px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
+  line-height: 1.7;
   background: var(--subtle);
   padding: 16px;
   border-radius: 10px;
@@ -2454,7 +2460,7 @@ dialog > [data-slot='toast-region'] [data-slot='toast'] {
   background: var(--overlay);
   box-shadow: var(--hh-overlay-shadow);
   color: var(--overlay-foreground);
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
 }
 .ui-select-options {
   min-height: 0;
@@ -2476,6 +2482,11 @@ dialog > [data-slot='toast-region'] [data-slot='toast'] {
 }
 .ui-select-option + .ui-select-option {
   margin-top: calc(var(--spacing) * 1);
+}
+.ui-select-separator {
+  height: var(--hh-divider-width, 0.5px);
+  margin: 4px 8px;
+  background: var(--line);
 }
 
 .ui-select-option[data-state='checked'] {
@@ -3435,11 +3446,14 @@ button.processing-bubble > svg:last-child {
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--subtle);
-  font:
-    12px/1.6 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
+  font-family: var(
+    --hh-code-font-family,
+    var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)
+  );
+  font-size: var(--hh-code-font-size, 12px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -3554,11 +3568,14 @@ button.processing-bubble > svg:last-child {
   background: var(--subtle);
   border: var(--hh-divider-width) solid var(--line);
   border-radius: 6px;
-  font:
-    13px/1.8 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
+  font-family: var(
+    --hh-code-font-family,
+    var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)
+  );
+  font-size: var(--hh-code-font-size, 13px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
+  line-height: 1.8;
 }
 .request-key {
   color: var(--request-accent);
@@ -3712,9 +3729,11 @@ button.processing-bubble > svg:last-child {
 }
 .skill-text {
   margin: 0;
-  font:
-    13px/1.7 ui-monospace,
-    monospace;
+  font-family: var(--hh-code-font-family, var(--font-mono, ui-monospace, monospace));
+  font-size: var(--hh-code-font-size, 13px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
+  line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -4855,7 +4874,7 @@ button.processing-bubble > svg:last-child {
 .channel-disconnect {
   padding: 6px 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
 }
 .channel-disconnect:hover {
   color: var(--ink);
@@ -5128,7 +5147,10 @@ button.processing-bubble > svg:last-child {
 }
 .plugin-config-input {
   resize: vertical;
-  font-family: monospace;
+  font-family: var(--hh-code-font-family, var(--font-mono, ui-monospace, monospace));
+  font-size: var(--hh-code-font-size, 12px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
 }
 .plugin-page {
   flex: 1;
@@ -5578,7 +5600,7 @@ button.processing-bubble > svg:last-child {
 }
 .settings-sidebar h1 {
   margin: 0 8px 16px;
-  font-size: 18px;
+  font-size: calc(var(--hh-font-size-base) * 1.28);
   font-weight: 600;
 }
 .settings-sidebar nav {
@@ -5591,10 +5613,10 @@ button.processing-bubble > svg:last-child {
   gap: 12px;
   width: 100%;
   padding: 6px 8px;
-  min-height: var(--hh-control-height);
+  min-height: max(var(--hh-control-height), calc(var(--hh-font-size-base) + 18px));
   border-radius: var(--hh-menu-item-radius);
   text-align: left;
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
 }
 .settings-sidebar button[aria-current] {
   background: var(--default);
@@ -5605,8 +5627,8 @@ button.processing-bubble > svg:last-child {
   background: var(--hover);
 }
 .settings-sidebar svg {
-  width: 16px;
-  height: 16px;
+  width: calc(var(--hh-font-size-base) * 1.14);
+  height: calc(var(--hh-font-size-base) * 1.14);
   flex-shrink: 0;
 }
 .settings-content {
@@ -5624,7 +5646,7 @@ button.processing-bubble > svg:last-child {
 }
 .settings-heading h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: calc(var(--hh-font-size-base) * 1.14);
   font-weight: 500;
 }
 .settings-heading-actions {
@@ -5638,7 +5660,7 @@ button.processing-bubble > svg:last-child {
   overflow: auto;
   padding: 0 24px 24px;
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
 }
 .settings-body .page,
 .settings-body .plugin-tabs-page {
@@ -5867,7 +5889,7 @@ button.processing-bubble > svg:last-child {
   }
   .settings-sidebar h1 {
     margin: 0 0 12px;
-    font-size: 18px;
+    font-size: calc(var(--hh-font-size-base) * 1.28);
   }
   .settings-sidebar nav {
     display: flex;
@@ -5877,7 +5899,7 @@ button.processing-bubble > svg:last-child {
     width: auto;
     flex-shrink: 0;
     gap: 8px;
-    font-size: 14px;
+    font-size: var(--hh-font-size-base);
     padding: 8px 12px;
   }
   .settings-heading {
@@ -6466,7 +6488,7 @@ button.processing-bubble > svg:last-child {
   display: grid;
   gap: 4px;
   margin: 12px 0;
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
   color: var(--field-foreground);
   font-weight: 500;
 }
@@ -6633,7 +6655,7 @@ button.processing-bubble > svg:last-child {
   white-space: nowrap;
   background: transparent;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
   min-height: var(--hh-button-height-sm);
 }
 .memory-category-count {
@@ -6927,8 +6949,10 @@ button.processing-bubble > svg:last-child {
   min-width: 0;
 }
 .memory-settings-direct textarea {
-  font-family: var(--mono, monospace);
-  font-size: 12px;
+  font-family: var(--hh-code-font-family, var(--font-mono, ui-monospace, monospace));
+  font-size: var(--hh-code-font-size, 12px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
 }
 .memory-settings-actions {
   display: flex;
@@ -7348,7 +7372,7 @@ button.processing-bubble > svg:last-child {
   padding: 6px 10px;
   min-height: 36px;
   border-radius: var(--hh-menu-item-radius);
-  font-size: 14px;
+  font-size: var(--hh-font-size-base);
 }
 .session-pin-menu button:hover {
   background: var(--hover);
@@ -7470,7 +7494,7 @@ button.processing-bubble > svg:last-child {
   font-size: var(--hh-font-size-sm);
   line-height: 1.6;
 }
-.main-chat-appearance .appearance-reset {
+:is(.main-chat-appearance, .settings-preferences) .appearance-reset {
   flex: none;
   margin-inline-start: auto;
   padding: 4px 7px;
@@ -7478,7 +7502,7 @@ button.processing-bubble > svg:last-child {
   color: var(--blue);
   font-size: 12px;
 }
-.main-chat-appearance .appearance-reset:disabled {
+:is(.main-chat-appearance, .settings-preferences) .appearance-reset:disabled {
   opacity: 0.45;
   cursor: default;
 }

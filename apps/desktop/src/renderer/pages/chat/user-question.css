@@ -49,7 +49,7 @@
 }
 .user-question h2 {
   margin: 7px 0 10px;
-  font-size: 14px;
+  font-size: var(--hh-content-font-size, 14px);
   font-weight: 550;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -100,7 +100,7 @@
   min-width: 0;
 }
 .user-question-copy strong {
-  font-size: 13px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 13 / 14);
   font-weight: 450;
   line-height: 1.5;
   overflow-wrap: anywhere;

@@ -219,7 +219,7 @@
   background: transparent;
   color: var(--blue);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--hh-font-size-sm);
 }
 .connection-list .settings-list-entry > .channel-connect:enabled:is(:hover, :focus-visible),
 .settings-row-action:enabled:is(:hover, :focus-visible),
@@ -323,7 +323,7 @@
 }
 .settings-profile-link small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--hh-font-size-sm);
 }
 .settings-general-actions button > svg:last-child,
 .settings-feedback-link > svg,

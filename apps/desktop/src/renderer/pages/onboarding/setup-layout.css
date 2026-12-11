@@ -147,12 +147,7 @@
   display: block;
   flex: none;
   color: var(--ink-selected);
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    system-ui,
-    sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(36px, 4.8vw, 52px);
   font-style: normal;
   font-weight: 900;

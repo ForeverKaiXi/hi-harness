@@ -57,9 +57,11 @@ dialog.webhook-dialog .settings-form-body {
 
 .settings-form-body textarea.webhook-url {
   resize: none;
-  font:
-    13px/1.5 ui-monospace,
-    monospace;
+  font-family: var(--hh-code-font-family, var(--font-mono, ui-monospace, monospace));
+  font-size: var(--hh-code-font-size, 13px);
+  font-weight: var(--hh-code-font-weight, 400);
+  font-style: var(--hh-code-font-style, normal);
+  line-height: 1.5;
   overflow-wrap: anywhere;
   user-select: text;
 }

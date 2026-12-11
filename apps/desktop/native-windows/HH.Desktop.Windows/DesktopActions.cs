@@ -1,14 +1,19 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Markup;
+using System.Windows.Media;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Win32;
 
@@ -304,6 +309,15 @@ internal sealed class DesktopActions(DesktopWindow owner, Uri entry, InstalledRu
                 catch (System.IO.IOException) { error = "language_save_failed"; }
                 catch (UnauthorizedAccessException) { error = "language_save_failed"; }
                 break;
+            case "windowsSetZoom" when value != null &&
+                double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var factor) &&
+                double.IsFinite(factor):
+                owner.SetZoomFactor(factor);
+                result = "ok";
+                break;
+            case "windowsListFonts":
+                result = ListInstalledFonts();
+                break;
             case "chooseProjectDirectory" when !choosing:
                 choosing = true;
                 try
@@ -328,6 +342,70 @@ internal sealed class DesktopActions(DesktopWindow owner, Uri entry, InstalledRu
         }
         if (generation == documentGeneration && owner.IsLoaded && IsApplicationPage(core.Source, entry))
             core.PostWebMessageAsJson(JsonSerializer.Serialize(new { id, value = result, error }));
+    }
+
+    private static readonly Regex unusableFontPattern = new(
+        @"\b(symbol|wingdings|webdings|marlett|dingbats|emoji|icons?|mdl2|assets|outlook|specialty|mt extra|hololens|math)\b",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private sealed record FontVariantDto(string id, int weight, bool italic, string label);
+
+    private static string FormatFontVariantLabel(int weight, bool italic)
+    {
+        var baseName = weight switch
+        {
+            <= 150 => "Thin",
+            <= 250 => "ExtraLight",
+            <= 350 => "Light",
+            <= 450 => "Regular",
+            <= 550 => "Medium",
+            <= 650 => "SemiBold",
+            <= 750 => "Bold",
+            <= 850 => "ExtraBold",
+            _ => "Black",
+        };
+        if (!italic) return baseName;
+        return weight is >= 351 and <= 450 ? "Italic" : baseName + " Italic";
+    }
+
+    private static string ListInstalledFonts()
+    {
+        var zhCn = XmlLanguage.GetLanguage("zh-cn");
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var fonts = new List<(string name, string? zhName, List<FontVariantDto> variants)>();
+        foreach (var family in Fonts.SystemFontFamilies)
+        {
+            var raw = family.Source?.Trim();
+            if (string.IsNullOrEmpty(raw)) continue;
+            var hashIndex = raw.IndexOf('#');
+            var name = (hashIndex >= 0 ? raw[(hashIndex + 1)..] : raw).Trim();
+            if (string.IsNullOrEmpty(name) || name.StartsWith('@') || unusableFontPattern.IsMatch(name) || !seen.Add(name))
+                continue;
+            string? zhName = family.FamilyNames.TryGetValue(zhCn, out var localized) &&
+                !string.IsNullOrWhiteSpace(localized) &&
+                !string.Equals(localized.Trim(), name, StringComparison.OrdinalIgnoreCase)
+                ? localized.Trim()
+                : null;
+            var variantMap = new Dictionary<(int weight, bool italic), FontVariantDto>();
+            foreach (var typeface in family.FamilyTypefaces)
+            {
+                var weight = Math.Clamp(typeface.Weight.ToOpenTypeWeight(), 100, 900);
+                var italic = typeface.Style != FontStyles.Normal;
+                var key = (weight, italic);
+                if (variantMap.ContainsKey(key)) continue;
+                var id = $"{weight}-{(italic ? "italic" : "normal")}";
+                variantMap[key] = new FontVariantDto(id, weight, italic, FormatFontVariantLabel(weight, italic));
+            }
+            var variants = variantMap.Values
+                .OrderBy(v => v.italic ? 1 : 0)
+                .ThenBy(v => v.weight)
+                .ToList();
+            if (variants.Count == 0)
+                variants.Add(new FontVariantDto("400-normal", 400, false, "Regular"));
+            fonts.Add((name, zhName, variants));
+        }
+        fonts.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.name, b.name));
+        return JsonSerializer.Serialize(fonts.Select(item => new { item.name, item.zhName, item.variants }));
     }
 
     private static string? ReadString(JsonElement obj, string name) =>

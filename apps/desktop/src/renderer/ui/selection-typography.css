@@ -33,7 +33,7 @@
   [role='menuitemradio']
 ):not(.primary, .danger, .button--primary, .button--danger, .button--danger-soft) {
   --hh-selection-ink: var(--ink);
-  --hh-selection-weight: 400;
+  --hh-selection-weight: var(--hh-ui-font-weight, 400);
   color: var(--hh-selection-ink);
   font-weight: var(--hh-selection-weight);
 }

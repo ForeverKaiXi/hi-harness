@@ -9,7 +9,7 @@
   border-radius: 6px;
   background: var(--request-surface);
   color: var(--request-text);
-  font-size: 14px;
+  font-size: var(--hh-content-font-size, 14px);
   text-align: left;
   white-space: normal;
   cursor: pointer;

@@ -73,7 +73,7 @@
   overflow-y: auto;
   padding: 28px clamp(20px, 3vw, 52px) 60px;
   overscroll-behavior: contain;
-  font-size: 15px;
+  font-size: var(--hh-content-font-size, 15px);
   line-height: 1.85;
 }
 .artifact-preview-body .artifact-summary {

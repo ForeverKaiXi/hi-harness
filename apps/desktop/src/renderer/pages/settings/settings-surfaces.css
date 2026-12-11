@@ -92,6 +92,7 @@ dialog.settings-form-dialog {
       .search-field__input,
       .input-group__input,
       .date-input-group__input,
+      .appearance-size-input,
       .visually-hidden
     )
   ) {
@@ -119,7 +120,7 @@ dialog.settings-form-dialog {
     .codex-isolation-archive .runtime-settings-action,
     .model-settings.embedded .model-settings-header button,
     .settings-field-group-heading .settings-field-group-actions .pill,
-    .main-chat-appearance .appearance-reset,
+    :is(.main-chat-appearance, .settings-preferences) .appearance-reset,
     .general-local-list > .setup-channel-row > a,
     .notification-add,
     .notification-permission-action,

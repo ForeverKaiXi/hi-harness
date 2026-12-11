@@ -1,5 +1,5 @@
 import { t } from '../i18n/locale.js';
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useId, useRef, useState, type ReactNode } from 'react';
 import * as Select from '@radix-ui/react-select';
 import { Icon } from './components.js';
 
@@ -9,6 +9,7 @@ type PickerOption = {
   detail?: string;
   prefix?: string;
   disabled?: boolean;
+  separatorBefore?: boolean;
 };
 
 export function UiSelect({
@@ -105,28 +106,30 @@ export function UiSelect({
           </Select.ScrollUpButton>
           <Select.Viewport className="ui-select-options">
             {options.map((option, index) => (
-              <Select.Item
-                className="ui-select-option"
-                key={option.value}
-                value={option.value}
-                disabled={option.disabled}
-                aria-describedby={option.detail ? descriptionId + '-option-' + index : undefined}
-              >
-                <span className="ui-select-option-text">
-                  {option.prefix && (
-                    <span className="ui-select-option-prefix" aria-hidden="true">
-                      {option.prefix}
-                    </span>
-                  )}
-                  <Select.ItemText>{option.label}</Select.ItemText>
-                  {option.detail && (
-                    <small id={descriptionId + '-option-' + index}>{option.detail}</small>
-                  )}
-                </span>
-                <Select.ItemIndicator className="ui-select-indicator">
-                  <Icon name="check" />
-                </Select.ItemIndicator>
-              </Select.Item>
+              <Fragment key={option.value}>
+                {option.separatorBefore && <Select.Separator className="ui-select-separator" />}
+                <Select.Item
+                  className="ui-select-option"
+                  value={option.value}
+                  disabled={option.disabled}
+                  aria-describedby={option.detail ? descriptionId + '-option-' + index : undefined}
+                >
+                  <span className="ui-select-option-text">
+                    {option.prefix && (
+                      <span className="ui-select-option-prefix" aria-hidden="true">
+                        {option.prefix}
+                      </span>
+                    )}
+                    <Select.ItemText>{option.label}</Select.ItemText>
+                    {option.detail && (
+                      <small id={descriptionId + '-option-' + index}>{option.detail}</small>
+                    )}
+                  </span>
+                  <Select.ItemIndicator className="ui-select-indicator">
+                    <Icon name="check" />
+                  </Select.ItemIndicator>
+                </Select.Item>
+              </Fragment>
             ))}
           </Select.Viewport>
           <Select.ScrollDownButton className="ui-select-scroll" aria-hidden="true">

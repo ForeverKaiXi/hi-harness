@@ -18,6 +18,8 @@ type WindowsAction =
   | 'windowsUpdateStatus'
   | 'windowsCheckUpdates'
   | 'windowsOpenUpdate'
+  | 'windowsSetZoom'
+  | 'windowsListFonts'
   | 'windowsCodex'
   | 'egoLiteStatus'
   | 'egoLiteInstall'

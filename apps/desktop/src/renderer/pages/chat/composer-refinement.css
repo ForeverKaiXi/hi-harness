@@ -114,7 +114,7 @@
   background: transparent;
   color: var(--field-foreground);
   box-shadow: none;
-  font-size: var(--hh-font-size-base);
+  font-size: var(--hh-content-font-size, 14px);
   line-height: 1.5;
 }
 .composer :is(.composer-settings, .wb-composer-footer) {

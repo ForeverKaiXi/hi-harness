@@ -21,7 +21,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 17px;
+  font-size: calc(var(--hh-font-size-base) * 1.21);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -69,7 +69,7 @@
 .settings-subpage .channel-detail-identity h2 {
   margin: 0 0 3px;
   font-weight: 600;
-  font-size: 20px;
+  font-size: calc(var(--hh-font-size-base) * 1.42);
 }
 .settings-subpage .settings-document > .detail-panel {
   display: flex;

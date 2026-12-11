@@ -5,11 +5,11 @@
 }
 /* A real footer is the hover bridge. Its negative margin accounts for the list's 12px gap. */
 .message-group:has(.message-actions) {
-  padding-bottom: calc(26px + var(--hh-message-actions-gap));
+  padding-bottom: calc(var(--hh-content-font-size, 14px) * 26 / 14 + var(--hh-message-actions-gap));
   margin-bottom: -12px;
 }
 .message-group:has(.message-actions) > .steering-status {
-  margin-top: calc(26px + var(--hh-message-actions-gap));
+  margin-top: calc(var(--hh-content-font-size, 14px) * 26 / 14 + var(--hh-message-actions-gap));
 }
 .message-group > .bubble:has(.message-actions) + .artifact-cards {
   margin-top: calc(34px + var(--hh-message-actions-gap));
@@ -30,8 +30,8 @@
 .message-action-time {
   flex-shrink: 0;
   color: var(--muted);
-  font-size: 10px;
-  line-height: 20px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 10 / 14);
+  line-height: calc(var(--hh-content-font-size, 14px) * 20 / 14);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -65,8 +65,8 @@
 }
 .message-actions .quote-icon-button {
   position: relative;
-  width: 20px;
-  height: 20px;
+  width: calc(var(--hh-content-font-size, 14px) * 20 / 14);
+  height: calc(var(--hh-content-font-size, 14px) * 20 / 14);
 }
 .message-actions .hh-inline-tooltip {
   inset: auto auto calc(100% + 4px) 0;
@@ -81,8 +81,8 @@
   visibility: visible;
 }
 .message-actions .quote-icon-button svg {
-  width: 12px;
-  height: 12px;
+  width: calc(var(--hh-content-font-size, 14px) * 12 / 14);
+  height: calc(var(--hh-content-font-size, 14px) * 12 / 14);
 }
 .message-actions .quote-icon-button:hover,
 .message-actions .quote-icon-button:focus-visible,
@@ -111,7 +111,7 @@
   padding: 6px;
   box-shadow: var(--hh-overlay-shadow);
   cursor: var(--cursor-interactive);
-  font-size: 12px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 12 / 14);
 }
 .quote-selection-action.quote-icon-button {
   background: var(--overlay);
@@ -150,8 +150,8 @@
   padding: 2px;
 }
 .message-quote-text {
-  font-size: 12px;
-  line-height: 18px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 12 / 14);
+  line-height: 1.5;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

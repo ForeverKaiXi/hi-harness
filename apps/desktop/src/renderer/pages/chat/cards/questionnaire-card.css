@@ -11,7 +11,7 @@
 }
 .questionnaire-card h3 {
   margin: 0 0 10px;
-  font-size: 16px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 16 / 14);
 }
 .questionnaire-card fieldset {
   border: 0;
@@ -26,7 +26,7 @@
 }
 .questionnaire-card p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(var(--hh-content-font-size, 14px) * 13 / 14);
   margin: 0 0 8px;
   line-height: 1.5;
 }
@@ -38,7 +38,7 @@
   align-items: center;
   gap: 7px;
   padding: 4px 0;
-  font-size: 14px;
+  font-size: var(--hh-content-font-size, 14px);
 }
 .card-choices {
   display: flex;
